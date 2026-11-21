@@ -83,9 +83,9 @@
 	\tableofcontents
 	\newpage
 	
-	\section{Sound Engine. First Steps (17/11/2025)}
+	\section{Sound Engine. First Steps (17/11/2026)}
 	
-	The first and most important step of the simulation is to create a stable sound that runs smoothly and builds the specific tools that I need. 
+	The first and most important step of the simulation is to create a stable sound engine that runs smoothly and builds the specific tools that I need. 
 	
 	For this first day of coding, I decided to implement a basic class with some utility methods that are going to be needed in a daily basis. I didn't want to re-invent the wheel so I decided to call this class Sound().
 	
@@ -201,6 +201,214 @@ def compare_psd(self, first_array, second_array):
 		
 		\item The absence of sound above 15kHz can be justified with poor recording quality or aggressive compression methods. I will ignore this cap and make a linear descent to 20kHz. 
 	\end{itemize}
+	
+	\newpage 
+	
+	\section{Sound Engine Refinations and Optimizations. (18/19/2026)}
+	
+	As I like to keep my classes short and I didn't want to have a single file with most of my audio implementation. I decided to split the audio class into smaller parts (as I intended to do in the planification document):
+	\begin{itemize}
+		\item Sound: Class containing all functions related to the sound generation, transformation and visualization process. Utilities needed to the audio processing and analysis.  
+		\item SoundFilters: Class delegated to the creation of audio filtering functions.
+		\item SoundGenerator: Class delegated to the generation of noise and waves.
+	\end{itemize}
+	
+	All the methods and atributes of these clases remained the same as yesterday. With the addition of the filtering class witch I finnised that day.
+	
+	This class stablished three filters: a highpass, a low pass and a peaking eq, with some auxiliar methods that ensure that correct values are fed to these functions:
+	\begin{lstlisting}
+def check_valid_frequency(self, freq):
+"""
+Checks if a frequency is valid (not negative) and located in de audible spectrum.
+"""
+	if freq > 20000 or freq < 20:
+		raise ValueError("ERROR (SoundFilters): The range of frequencies where a filter can be applied are limited between 20-20000Hz")
+
+def check_valid_order(self, order):
+"""
+Checks if the order of the filter is a natural number.
+"""
+	if order <= 0 or order % 1 != 0:
+		raise ValueError("ERROR(SoundFilters): The order of the filter must be a natural number greater or equal than 1.")
+	\end{lstlisting}
+	
+	I have used the filt filt implementation, part of the scipy.signals library. It is not the most optimal way of creating real-time filters. But, for now, the audio buffer can handle it perfectly, so I'll continue to use it until I run into runtime errors. 
+	
+	\begin{lstlisting}
+def apply_lowPass(self, array, freq, order=4):
+"""
+Applies a lowpass filter to a given array.
+Args:
+array: numpy array.
+freq: frequency where the low pass filter will start to be applied.
+order: order of the attenuation. Directly correlated to db/oct. 
+Returns:
+filtered_array
+"""
+	try:
+		self.check_valid_frequency(freq)
+		self.check_valid_order(order)
+	
+	except ValueError as error:
+		print(error)
+	
+	normal_cutoff = freq / self.nyq
+	
+	b, a = sp.signal.butter(order, normal_cutoff, btype="low")
+	y = sp.signal.filtfilt(b, a, array)
+	return y
+	
+def apply_highPass(self, array, freq, order=4):
+"""
+Applies a highpass filter to a given array.
+Args:
+array: numpy array.
+freq: frequency where the highpass pass filter effect will end. It removes frequencies bellow this point.
+order: order of the attenuation. Directly correlated to db/oct. 
+Returns:
+filtered_array
+"""
+	try:
+		self.check_valid_frequency(freq)
+		self.check_valid_order(order)
+	
+	except ValueError as error:
+		print(error)
+	
+	normal_cutoff = freq / self.nyq
+	
+	b, a = sp.signal.butter(order, normal_cutoff, btype="high")
+	y = sp.signal.filtfilt(b, a, array)
+	return y;
+	\end{lstlisting}
+	
+	The peaking eq function was more difficult to achieve. Mainly due to geometry. I wanted to visualize the filtering process as I do with the \textit{ReaEQ} VST3 plugin. Some basic trigonometry had to be applied in order to achieve the results that I wanted.
+	
+	I have been using Reaper to filter the white noise signal and tweak the parameters that I needed to use in Python. 
+	
+	\begin{lstlisting}
+def apply_peaking_eq(self, array, freq, gain_db, Q=1.0):
+"""
+Applies a bell curve (positive or negative0) around a given frequency.
+Args:
+array: numpy array.
+freq: central frequency.
+gain_db: amount of amplification.
+q: with of the curve (Lower Value = Wider curve).
+Returns:
+filtered_array
+"""
+	try:
+		self.check_valid_frequency(freq)
+	
+	except ValueError as error:
+		print(error)
+	
+	w0 = 2 * np.pi * (freq / self.nyq)
+	
+	alpha = np.sin(w0) / (2 * Q)
+	A = 10.0 ** (gain_db / 40.0) 
+	
+	# Coeficients.
+	b0 = 1 + alpha * A
+	b1 = -2 * np.cos(w0)
+	b2 = 1 - alpha * A
+	
+	a0 = 1 + alpha / A
+	a1 = -2 * np.cos(w0)
+	a2 = 1 - alpha / A
+	
+	# Normalization.
+	b = np.array([b0, b1, b2]) / a0
+	a = np.array([a0, a1, a2]) / a0
+	
+	y = sp.signal.filtfilt(b, a, array)
+	return y
+	
+	\end{lstlisting}
+	
+	\subsection{Refinement of the Motor Sound.}
+	
+	Using these filters, I created a Motor Class. For now, it only filters the white noise with the methods that I had created earlier. In the future it will implement changes in the sound due to distance, acceleration and the Doppler effect.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{imgs/generated_motor.png}
+	\end{figure}
+	
+	\begin{lstlisting}
+class MotorSound:
+"""
+Class dedicated to convert a white noise wave into a motor sound.
+TODO: Change the sound as acceleration changes. Implement distance and Doppler Effect.
+"""
+
+	def __init__(self, duration, acceleration=0, distance=0):
+	"""
+	Constructor.
+	Args:
+	duration: duration in seconds of the motor sound.
+	acceleration: acceleration value of the aircraft.
+	"""
+		self.duration = duration
+		self.acceleration = acceleration
+		self.distance = distance
+		self.sound = Sound()
+	
+	def generate(self):
+	"""
+	Generates the motor sound applying filters to a white noise wave.
+	
+	
+	Returns:
+		motor: numpy array containing the sound.
+	"""
+		white_noise = self.sound.generate_white_noise(durationSeconds=self.duration)
+		
+		# Add a Band EQ between 0 and 3000 hz.
+		motor = self.sound.apply_peaking_eq(white_noise, 200, 7.5, 0.20)
+		
+		# Add an extra small peak at 100Hz.
+		motor = self.sound.apply_peaking_eq(motor, 100, 5, 5)
+		
+		# Highpass from 3500Hz.
+		motor = self.sound.apply_lowPass(motor, 3500, 1)
+		
+		# Parse to stereo if needed.
+		if motor.ndim == 1:
+			motor = np.column_stack((motor, motor))
+			return motor
+	\end{lstlisting}
+	
+	\subsection{Audio Buffer implementation.}
+	
+	I implemented the audio stream as a constant communication between the audio interface and my python code. Using the \textit{sounddevice} library I can create a constant flow of data that the audio card requests only when it is needed. 
+	
+	This is a useful practice to reduce run time, the operations that I am doing are very cost effective and take almost no time to complete, but the communication between CPU and the audio buffer is not fast enough. We can imagine this methodology as creating a very direct pathway between these two devices.
+	
+	Every time that I need a new audio piece, the processor will receive an order to create the requested fragment and will directly send it.
+	
+	\begin{lstlisting}
+def audio_callback(outdata, frames, time_info, status):
+	if status:
+		print(status, flush=True)
+	outdata[:] = motor.generate()
+	
+def main():
+
+	with sd.OutputStream(samplerate=AUDIO_RATE, blocksize=AUDIO_BLOCK, channels=AUDIO_CHANNELS, callback=audio_callback):
+
+	
+	\end{lstlisting}
+	
+	\newpage 
+	\section{Structure and first steps of the rendering class (19-19-2026 - 21-11-2026)}
+	
+	
+	
+	
+	
+	
 	
 	
 	

@@ -1,49 +1,58 @@
-import threading
+import glm
 import sounddevice as sd
 
-from visualization.renderer import Render
 from acoustics.motor import MotorSound
-from dsp.audio_engine import Sound
+from physics.trajectory import Trajectory
+from physics.units_translator import UnitsTranslator
+from visualization.engine import GraphicsEngine
 
-from physics.trajectory import *
-
-AUDIO_SAMPLES = 44100
-AUDIO_BLOCKS = 256
-AUDIO_DELTA_TIME = 1 / AUDIO_SAMPLES * AUDIO_BLOCKS
+AUDIO_RATE = 44100
+AUDIO_BLOCK = 256
 AUDIO_CHANNELS = 2
 
-FPS = 120
-SIMULATION_DELTA = 1 / 120
-time = 0.0
-
-INITIAL_HEIGH = 8500
+INITIAL_HEIGHT = 8500
 INITIAL_MACH = 0.95
+INITIAL_POSITION = (5000, 100, -500)
+INITIAL_ACCELERATION = 0
+INITIAL_ATTACK_ANGLE = 10
+
+FRAME_RATE = 120
+STEP = 1 / FRAME_RATE
+
+motor = MotorSound(duration=AUDIO_BLOCK / AUDIO_RATE)
 
 
-motor = MotorSound(duration=AUDIO_DELTA_TIME)
 def audio_callback(outdata, frames, time_info, status):
-    
-    if(status):
+    if status:
         print(status, flush=True)
+    outdata[:] = motor.generate()
 
-    chunk = motor.generate() 
-    outdata[:] = chunk
-        
+
+def main():
+    velocity = UnitsTranslator.calculate_velocity_from_mach(INITIAL_HEIGHT, INITIAL_MACH)
+    position = INITIAL_POSITION
     
+    print("Velocidad inicial:", velocity)
+
+    with sd.OutputStream(samplerate=AUDIO_RATE, blocksize=AUDIO_BLOCK,
+                         channels=AUDIO_CHANNELS, callback=audio_callback):
+        engine = GraphicsEngine(FRAME_RATE)
+
+        engine.concorde.setPosition(glm.vec3(position))
+
+        while engine.is_running:
+            engine.handle_events()
+            engine.update()
+
+            position = Trajectory.calculate_next_position(
+                position, velocity, INITIAL_ACCELERATION, INITIAL_ATTACK_ANGLE, STEP
+            )
+
+            engine.concorde.setPosition(position)
+            engine.render()
+
+        engine.quit()
+
 
 if __name__ == "__main__":
-
-    velocity = calculate_velocity_from_Mach(INITIAL_HEIGH, INITIAL_MACH)
-    print("La velocidad inicial es de ", velocity)
-    # Instanciate the audio engine.
-    sound_engine = Sound()
-
-    # Create  a direct stream flow with the sound device.
-    with sd.OutputStream(
-        samplerate=AUDIO_SAMPLES, 
-        blocksize=AUDIO_BLOCKS, 
-        channels=AUDIO_CHANNELS, 
-        callback=audio_callback
-    ):
-
-        print("h")
+    main()

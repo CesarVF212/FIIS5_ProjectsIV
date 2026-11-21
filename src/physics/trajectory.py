@@ -1,17 +1,48 @@
 import numpy as np
+import glm
 
-SPEED_OF_SOUND_IN_STRATOSPHERE = 295.07
+class Trajectory:
 
-def calculate_velocity_from_Mach(height, mach):
+    """
+        Class dedicated to caculate the trajectory of the plane.
+        All it's methods are static, so it is formed as a way of organizing these funtions, not as a class itself.
+    """
 
-    if height < 0 or mach < 0:
-        return ValueError("ERROR: Wrong units for height or Mach number")
+    @staticmethod
+    def calculate_next_position(current_position, velocity, acceleration, attack_angle, step): 
+        """
+            Calculate the next position of the plane.
+            
+            Args: 
+                current_position: 2D vector that represents the position of the plane.
+                velocity: scalar value.
+                acceleration: scalar value.
+                attack_angle: scalar value in degrees.
+                step: distance to the next moment of the simulation
+    
+            Returns:
+                Next position.
+        """
 
-    # Calculate the temperature of the air.
-    if(height < 11000):
-        temperature = 288.15 - 0.0065 * height
-        c = np.sqrt(1.4 * 285.05 * temperature)
-        return c
+        attack_angle = np.deg2rad(attack_angle)
+        
+        # Calculate the component for velocity and acceleration.
+        _vector = (
+            -np.cos(attack_angle),
+            0,
+            np.sin(attack_angle)
+        )
+        velocity_vector = [velocity * x for x in _vector]
+        acceleration_vector = [acceleration * x for x in _vector]
 
-    else:
-        return SPEED_OF_SOUND_IN_STRATOSPHERE
+        # Using RMUA.
+        return glm.vec3(
+            current_position[0] + velocity_vector[0] * step
+            + 0.5 * acceleration_vector[0] * step**2,
+
+            current_position[1] + velocity_vector[1] * step
+            + 0.5 * acceleration_vector[1] * step**2,
+
+            current_position[2] + velocity_vector[2] * step
+            + 0.5 * acceleration_vector[2] * step**2
+    )

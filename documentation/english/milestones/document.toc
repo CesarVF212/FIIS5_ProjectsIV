@@ -1,4 +1,8 @@
 \babel@toc {english}{}\relax 
-\contentsline {section}{\numberline {1}Sound Engine. First Steps (17/11/2025)}{3}{}%
+\contentsline {section}{\numberline {1}Sound Engine. First Steps (17/11/2026)}{3}{}%
 \contentsline {subsection}{\numberline {1.1}Generation of White Noise.}{3}{}%
 \contentsline {subsection}{\numberline {1.2}PSD comparison to the Concorde Motor.}{4}{}%
+\contentsline {section}{\numberline {2}Sound Engine Refinations and Optimizations. (18/19/2026)}{6}{}%
+\contentsline {subsection}{\numberline {2.1}Refinement of the Motor Sound.}{8}{}%
+\contentsline {subsection}{\numberline {2.2}Audio Buffer implementation.}{9}{}%
+\contentsline {section}{\numberline {3}Structure and first steps of the rendering class (19-19-2026 - 21-11-2026)}{10}{}%

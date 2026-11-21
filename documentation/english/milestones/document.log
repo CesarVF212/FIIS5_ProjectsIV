@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2025.1.29)  17 NOV 2026 20:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2025.1.29)  21 NOV 2026 20:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -883,20 +883,36 @@ Package pdftex.def Info: imgs/first_psd.png  used on input line 195.
 
 [4]
 
-[5 <./imgs/first_psd.png>] (document.aux)
+[5 <./imgs/first_psd.png>]
+
+[6]
+
+[7]
+<imgs/generated_motor.png, id=43, 867.24pt x 433.62pt>
+File: imgs/generated_motor.png Graphic file (type png)
+<use imgs/generated_motor.png>
+Package pdftex.def Info: imgs/generated_motor.png  used on input line 336.
+(pdftex.def)             Requested size: 452.9679pt x 226.48279pt.
+
+
+[8 <./imgs/generated_motor.png>]
+
+[9]
+
+[10] (document.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 20608 strings out of 473535
- 411912 string characters out of 5714451
- 1245065 words of memory out of 5000000
- 43462 multiletter control sequences out of 15000+600000
- 567943 words of font info for 73 fonts, out of 8000000 for 9000
+ 20669 strings out of 473535
+ 412813 string characters out of 5714451
+ 1303065 words of memory out of 5000000
+ 43522 multiletter control sequences out of 15000+600000
+ 568289 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 98i,8n,101p,503b,1645s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,8n,101p,503b,1674s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\caesar\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcr
 m1000.pk><C:/Users/caesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
 onts/cm/cmbx10.pfb><C:/Users/caesar/AppData/Local/Programs/MiKTeX/fonts/type1/p
@@ -910,10 +926,11 @@ Users/caesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.
 pfb><C:/Users/caesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/
 cm/cmr7.pfb><C:/Users/caesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
 msfonts/cm/cmr8.pfb><C:/Users/caesar/AppData/Local/Programs/MiKTeX/fonts/type1/
-public/amsfonts/cm/cmtt9.pfb>
-Output written on document.pdf (5 pages, 203073 bytes).
+public/amsfonts/cm/cmti10.pfb><C:/Users/caesar/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/amsfonts/cm/cmtt9.pfb>
+Output written on document.pdf (10 pages, 291191 bytes).
 PDF statistics:
- 84 PDF objects out of 1000 (max. 8388607)
+ 108 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 18 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 23 words of extra memory for PDF output out of 10000 (max. 10000000)
 

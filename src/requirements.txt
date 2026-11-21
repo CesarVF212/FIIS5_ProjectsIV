@@ -1,12 +1,16 @@
 numpy
 scipy 
+PyGLM
+numba
 
 matplotlib
 
+pygltflib 
 moderngl
-moderngl-window
+pygame
 
 soundfile
 sounddevice
 
 pytest
+# pydocs
