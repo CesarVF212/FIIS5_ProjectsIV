@@ -51,6 +51,11 @@ class GraphicsEngine:
         # -> Camera incialization.
         self.initialize_camera()
 
+        # Trap the cursor into the window.
+        pg.event.set_grab(True)
+        pg.mouse.set_visible(False)
+        pg.mouse.get_rel()
+
     def initialize_camera(self):
         self.cam_pos = glm.vec3(0, 2, 0)
         self.yaw = 0.0
@@ -59,11 +64,6 @@ class GraphicsEngine:
         self.move_speed = 20.0
         self.mouse_captured = False
         self.proj_matrix = glm.perspective(glm.radians(60), WIDTH / HEIGHT, 0.1, 50000.0)
-
-        # Trap the cursor into the window.
-        pg.event.set_grab(True)
-        pg.mouse.set_visible(False)
-        pg.mouse.get_rel()
 
     def forward(self):
         """
