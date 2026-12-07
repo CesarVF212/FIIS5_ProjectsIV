@@ -24,8 +24,8 @@ Instead of solving the full compressible Navier–Stokes equations, the simulati
 
 | Purpose | Library |
 |---|---|
-| Numerics | NumPy, SciPy |
-| Rendering | ModernGL (OpenGL / GLSL) |
+| Numerics | NumPy, SciPy, glm |
+| Rendering | ModernGL (OpenGL / GLSL). Moderngl-window, Pygame |
 | Real-time audio | sounddevice, soundfile |
 | Analysis and validation | Matplotlib, Librosa, pytest |
 
@@ -52,7 +52,7 @@ python main.py
 
 ## Update Rates
 
-The simulation runs three loops at different rates: physics at 120 Hz, rendering at 60 fps, and audio at 44,100 Hz in blocks of 256 samples.
+The simulation runs three loops at different rates: physics at 120 Hz, rendering at 120 fps, and audio at 44,100 Hz in blocks of 256 samples.
 
 ## Status
 
