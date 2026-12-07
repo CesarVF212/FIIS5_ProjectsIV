@@ -8,6 +8,8 @@ import pygame as pg
 from .concorde import Concorde
 from .shaders.ground import Ground
 
+from .text import Text
+
 WIDTH, HEIGHT = 1920, 1080
 UP = glm.vec3(0, 1, 0)
 
@@ -56,6 +58,10 @@ class GraphicsEngine:
         pg.mouse.set_visible(False)
         pg.mouse.get_rel()
 
+        # Create text container. Maximum of 5 texts.
+        self.texts = [Text(self.ctx, (WIDTH, HEIGHT)) for _ in range(5)]
+        self.storedTexts = []
+
     def initialize_camera(self):
         self.cam_pos = glm.vec3(0, 2, 0)
         self.yaw = 0.0
@@ -64,6 +70,13 @@ class GraphicsEngine:
         self.move_speed = 20.0
         self.mouse_captured = False
         self.proj_matrix = glm.perspective(glm.radians(60), WIDTH / HEIGHT, 0.1, 50000.0)
+
+    def getCameraPosition(self):
+        return self.cam_pos
+
+    def setCameraPosition(self, new_position):
+        self.cam_pos = new_position
+        
 
     def forward(self):
         """
@@ -104,7 +117,16 @@ class GraphicsEngine:
 
         self.ground.render(self.proj_matrix, self.view_matrix)
         self.concorde.render(self.proj_matrix, self.view_matrix)
-        
+
+        # Add the selected texts. Move the location of the texts depending on how many they are.
+        y = 10
+        for t, line in zip(self.texts, self.storedTexts):
+            t.draw(line, 10, y)
+            y += 30
+
+        # Clean the stored texts when they're drawn in the window.
+        self.storedTexts.clear()
+
         pg.display.flip()
 
     def handle_events(self):
@@ -114,6 +136,12 @@ class GraphicsEngine:
             elif event.type == pg.KEYDOWN:
                 if event.key == pg.K_ESCAPE:
                     self.is_running = False
+
+        # TODO: Add pause menu to manage variables.
+
+
+    def add_text(self, text):
+        self.storedTexts.append(text)
 
     def quit(self):
         pg.quit()

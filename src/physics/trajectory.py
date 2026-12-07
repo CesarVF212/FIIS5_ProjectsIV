@@ -32,6 +32,7 @@ class Trajectory:
             0,
             np.sin(attack_angle)
         )
+        
         velocity_vector = [velocity * x for x in _vector]
         acceleration_vector = [acceleration * x for x in _vector]
 
@@ -46,3 +47,8 @@ class Trajectory:
             current_position[2] + velocity_vector[2] * step
             + 0.5 * acceleration_vector[2] * step**2
     )
+
+    @staticmethod
+    def calculate_distance_gl3vectors(vector1, vector2):
+        distance_vector = vector2 - vector1
+        return np.sqrt(distance_vector.x**2 + distance_vector.y**2 + distance_vector.z**2)

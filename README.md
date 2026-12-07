@@ -74,3 +74,4 @@ César Vidal Fernández
 - [NumPy Developers. 2024. "numpy.random.normal." *NumPy v2.1 Manual*](https://numpy.org/doc/2.1/reference/random/generated/numpy.random.normal.html).
 - Richardson, Maguire. 2007. "Concorde - Take-off over the neighbourhood - Heathrow." Vídeo de YouTube, 1:01. [https://www.youtube.com/watch?v=i1ShTUVIzCI](https://www.youtube.com/watch?v=i1ShTUVIzCI).
 - SciPy Developers. 2024. "scipy.signal.welch." En *SciPy Manual*. [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html).
+- Coding With Russ. «Displaying Text on The Screen In Pygame - Beginner Tutorial». YouTube, 12 de febrero de 2023. Vídeo, 5:00. https://www.youtube.com/watch?v=ndtFoWWBAoE.
