@@ -2,8 +2,6 @@
 
 A real-time, interactive audiovisual simulation of an aircraft breaking the sound barrier. The project models the *Concorde* during its transition from subsonic to supersonic flight, recreating both the **visual formation of the Mach cone** and the **sound heard by an observer**, including the Doppler effect and the sonic boom.
 
-**The complete development process is documented in a pdf file found in documentation/english/milestones.**
-
 Developed for *Projects IV: Graphics Programming, Immersive Systems and Video Games*.
 ![Image](documentation/images/concorde.png)
 ## Overview
